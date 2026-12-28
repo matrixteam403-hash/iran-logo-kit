@@ -2,7 +2,7 @@
 
 ![پیش‌نمایش سایت](og-image.png)
 
-سایت استاتیک برای GitHub Pages: ۸۳۴ فایل لوگو (۴۱۷ لوگو، هرکدام رنگی و تک‌رنگ، SVG + PNG) در ۲۱ دسته، با جستجو، فیلتر و دانلود.
+سایت استاتیک برای GitHub Pages: ۸۴۶ فایل لوگو (۴۲۳ لوگو، هرکدام رنگی و تک‌رنگ، SVG + PNG) در ۲۱ دسته، با جستجو، فیلتر و دانلود.
 
 **نسخه‌ی آنلاین:** https://matrixteam403-hash.github.io/iran-logo-kit/
 
@@ -50,3 +50,12 @@
 - زیتل: `#0AB5E0` (منبع: Brandfetch) · نیرو موتور: `#FF2929` و `#0D3B66` (منبع: Brandfetch)
 - هلو: `#C60001` (منبع: Brandfetch) · کله: سبز و قرمز مطابق ثبت علامت تجاری
 - برای سایر لوگوهای سیاه/سفید منبع معتبر رنگ پیدا نشد؛ آن‌ها بدون تغییر منتشر شده‌اند.
+
+## منبع لوگوهای افزوده‌شده (دی ۱۴۰۵)
+این لوگوها از فایل SVG رسمی منتشرشده روی وب‌سایت خود برند برداشته شده‌اند؛ نسخه‌ی تک‌رنگ با سفید کردن همان شکل ساخته شده است.
+- کوئرا (Quera): https://quera.org — فایل `static/images/logo/logo-q.svg`
+- سینماتیکت (Cinema Ticket): https://cinematicket.org — فایل `assets/images/logo.svg`
+- فرادرس (Faradars): https://faradars.org — لوگوی سربرگ سایت
+- رمزینکس (Ramzinex): https://ramzinex.ir — فایل `logo.svg`
+- ایمالز (Emalls): https://emalls.ir — فایل `src/Emalls-Logo-2025.svg`
+- تابناک (Tabnak): https://tabnak.ir — فایل `static/img/tabnak-logo.svg`
