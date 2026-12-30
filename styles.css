@@ -480,6 +480,26 @@ body[data-tiles="dark"] .tile.mono.lt img{filter:invert(1)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+/* =====================================================
+   Design pass 2026-12-29: fewer frames, edge-to-edge mobile.
+   Surfaces separate by tone; outlines that only boxed a block
+   are gone. Hover/focus keep the accent ring on cards.
+   ============================================================ */
+.promo-bg{box-shadow:none}
+.stat{border-color:transparent;background:rgba(0,0,0,.24)}
+.alert{border:0}
+.guide-card{border-color:transparent}
+.guide-card:hover{border-color:var(--accent-line)}
+.card{border-color:transparent}
+.card:hover,.card:focus-within{border-color:var(--accent-line)}
+.hd{border-bottom-color:rgba(255,255,255,.05)}
+@media (max-width:720px){
+  .promo,.band{margin-inline:-16px;border-radius:0}
+  .promo-bg,.band{box-shadow:none}
+}
+/* the top tile used to tuck under the sticky header */
+@media (min-width:721px){.promo:not(.promo-sm) .art:nth-child(7){top:5%}}
+=======
 /* حالت کنتراست بالای سیستم‌عامل: کاشی‌ها و دکمه‌ها مرز و فوکوس واضح داشته باشند */
 @media (forced-colors:active){
   :focus-visible{outline:2px solid Highlight;outline-offset:2px}
