@@ -80,3 +80,17 @@ test("every logo file on disk is listed in logos.json (no orphans)", () => {
   const orphans = walk(path.join(root, "logos")).filter((f) => !listed.has(f));
   assert.deepEqual(orphans, []);
 });
+
+test("no SVG contains scripts or event handlers", () => {
+  for (const l of logos) {
+    const svg = fs.readFileSync(path.join(root, l.svg), "utf8");
+    assert.ok(!/<script[\s>]/i.test(svg), `${l.svg}: contains <script>`);
+    assert.ok(!/\son[a-z]+\s*=/i.test(svg), `${l.svg}: contains an event handler`);
+  }
+});
+
+test("index.html has a description meta tag and a non-empty title", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /<meta[^>]+name="description"[^>]+content="[^"]{20,}"/);
+  assert.match(html, /<title>[^<]{3,}<\/title>/);
+});
