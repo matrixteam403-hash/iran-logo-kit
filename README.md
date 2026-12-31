@@ -59,3 +59,12 @@
 - رمزینکس (Ramzinex): https://ramzinex.ir — فایل `logo.svg`
 - ایمالز (Emalls): https://emalls.ir — فایل `src/Emalls-Logo-2025.svg`
 - تابناک (Tabnak): https://tabnak.ir — فایل `static/img/tabnak-logo.svg`
+
+## اجرای تست‌ها
+تست‌های یکپارچگی داده (بدون وابستگی؛ فقط Node.js ۱۸ به بالا):
+
+```bash
+node --test tests/*.test.js
+```
+
+بررسی می‌کنند: شناسه‌های یکتا، وجود فایل‌ها، درست‌بودن حجم‌های ثبت‌شده، امضای واقعی SVG/PNG، نبودن فایل یتیم در `logos/` و هم‌خوانی شمارنده‌های README.

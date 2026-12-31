@@ -53,3 +53,30 @@ test("index.html declares RTL language and viewport", () => {
   assert.match(html, /<html[^>]*lang="fa"[^>]*dir="rtl"/);
   assert.match(html, /name="viewport"/);
 });
+
+test("recorded svgSize/pngSize match the real files", () => {
+  for (const l of logos) {
+    assert.equal(fs.statSync(path.join(root, l.svg)).size, l.svgSize, `${l.id}: svgSize is stale`);
+    assert.equal(fs.statSync(path.join(root, l.png)).size, l.pngSize, `${l.id}: pngSize is stale`);
+  }
+});
+
+test("files are really SVG and PNG (signature check)", () => {
+  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const l of logos) {
+    const png = fs.readFileSync(path.join(root, l.png));
+    assert.ok(png.subarray(0, 8).equals(sig), `${l.png}: not a PNG`);
+    const svg = fs.readFileSync(path.join(root, l.svg), "utf8");
+    assert.ok(/<svg[\s>]/.test(svg), `${l.svg}: not an SVG`);
+  }
+});
+
+test("every logo file on disk is listed in logos.json (no orphans)", () => {
+  const listed = new Set(logos.flatMap((l) => [l.svg, l.png]));
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p) : [path.relative(root, p).split(path.sep).join("/")];
+  });
+  const orphans = walk(path.join(root, "logos")).filter((f) => !listed.has(f));
+  assert.deepEqual(orphans, []);
+});
