@@ -21,7 +21,7 @@
   const fa = n => Number(n).toLocaleString("fa-IR");
   const icon = (id, cls = "") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const variantFa = x => (x.variant === "mono" ? "تک‌رنگ" : "رنگی");
-  const dlName = (x, ext) => `${x.slug}-${x.variant}.${ext}`;
+  const dlName = (x, ext) => `${x.category}-${x.slug}-${x.variant}.${ext}`;
   const fmtBytes = b => (b >= 1048576 ? `${fa((b / 1048576).toFixed(1))} MB` : `${fa(Math.max(0.1, b / 1024).toFixed(1))} KB`);
   const rgba = (hex, a) => {
     const n = parseInt(hex.slice(1), 16);
@@ -542,7 +542,7 @@
       const blob = await new Promise(r => cv.toBlob(r, mime, 0.95));
       if (!blob) throw new Error("toBlob");
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = `${x.slug}-${x.variant}-${size}.${fmt}`;
+      a.href = URL.createObjectURL(blob); a.download = `${x.category}-${x.slug}-${x.variant}-${size}.${fmt}`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       toast(`فایل ${fmt.toUpperCase()} ${fa(size)}px آماده شد`);
