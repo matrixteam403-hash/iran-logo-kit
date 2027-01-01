@@ -94,3 +94,11 @@ test("index.html has a description meta tag and a non-empty title", () => {
   assert.match(html, /<meta[^>]+name="description"[^>]+content="[^"]{20,}"/);
   assert.match(html, /<title>[^<]{3,}<\/title>/);
 });
+
+test("social preview tags are complete and og-image.png exists locally", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  for (const tag of ['property="og:image"', 'name="twitter:image"', 'name="twitter:title"', 'name="twitter:description"', 'property="og:image:alt"']) {
+    assert.ok(html.includes(tag), `missing meta ${tag}`);
+  }
+  assert.ok(fs.existsSync(path.join(root, "og-image.png")), "og-image.png missing");
+});
