@@ -1,5 +1,7 @@
 # مخزن لوگوهای ایرانی (Iran Logo Kit)
 
+[![Live site](https://img.shields.io/badge/Live-site-0f766e?style=flat-square&logo=githubpages&logoColor=white)](https://matrixteam.cv/iran-logo-kit/) [![Telegram](https://img.shields.io/badge/Telegram-matrixteam403-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/matrixteam403) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+
 ![پیش‌نمایش سایت](og-image.png)
 
 سایت استاتیک برای GitHub Pages: ۸۴۶ فایل لوگو (۴۲۳ لوگو، هرکدام رنگی و تک‌رنگ، SVG + PNG) در ۲۱ دسته، با جستجو، فیلتر و دانلود.
